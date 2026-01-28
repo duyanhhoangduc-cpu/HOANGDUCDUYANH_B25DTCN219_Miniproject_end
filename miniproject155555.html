@@ -1,0 +1,1418 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lập Trình Web Từ Cơ Bản Đến Nâng Cao - RIKEI Edu</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    
+</head>
+<style>
+    /* --- 1. RESET & CẤU HÌNH CƠ BẢN --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background-color: #f8f9fa;
+    color: #1e293b;
+    line-height: 1.5;
+    font-size: 15px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+a {
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+ul {
+    list-style: none;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+/* --- 2. HEADER --- */
+.main-header {
+    background: #ffffff;
+    padding: 12px 0;
+    border-bottom: 1px solid #eaecf0;
+}
+
+.header-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo-img {
+    height: 38px;
+}
+
+.main-nav a {
+    color: #475467;
+    font-weight: 500;
+    margin: 0 16px;
+    font-size: 15px;
+}
+
+.main-nav a:hover {
+    color: #5d5fef;
+}
+
+.header-auth .btn-outline {
+    background: white;
+    border: 1px solid #5d5fef;
+    color: #5d5fef;
+    padding: 8px 18px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.header-auth .btn-solid {
+    background: #5d5fef;
+    border: none;
+    color: white;
+    padding: 9px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    margin-left: 10px;
+    cursor: pointer;
+}
+
+/* --- 3. BREADCRUMB BAR --- */
+.breadcrumb-bar {
+    background-color: #ffffff;
+    padding: 12px 0;
+    border-bottom: 1px solid #f2f4f7;
+}
+
+.breadcrumb-nav {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: #667085;
+}
+
+.breadcrumb-nav i {
+    font-size: 10px;
+    color: #98a2b3;
+}
+
+.breadcrumb-nav .active {
+    color: #101828;
+    font-weight: 600;
+}
+
+/* --- 4. HERO SECTION --- */
+.hero-wrapper {
+    background-color: #101828;
+    color: white;
+    padding: 40px 0 60px 0;
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 50px;
+    align-items: start;
+}
+
+.hero-content {
+    padding-right: 20px;
+}
+
+.badge-tag {
+    background: #5d5fef;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    display: inline-block;
+    margin-bottom: 16px;
+}
+
+.hero-content h1 {
+    font-size: 34px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    line-height: 1.3;
+}
+
+.sub-text {
+    font-size: 16px;
+    color: #d0d5dd;
+    margin-bottom: 24px;
+    line-height: 1.6;
+}
+
+.meta-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    font-size: 14px;
+    color: #eaecf0;
+    margin-bottom: 30px;
+}
+
+.meta-info i {
+    margin-right: 6px;
+    color: #fec84b;
+}
+
+.meta-info .students i,
+.meta-info .lang i {
+    color: #eaecf0;
+}
+
+.instructor {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 20px;
+}
+
+.instructor img {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    object-fit: cover;
+}
+
+.ins-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.ins-info .label {
+    font-size: 12px;
+    color: #98a2b3;
+}
+
+.ins-info .name {
+    font-weight: 600;
+    font-size: 14px;
+}
+
+/* --- 5. THẺ MUA HÀNG --- */
+.purchase-card {
+    background: #ffffff;
+    border-radius: 12px;
+    overflow: hidden;
+    color: #1e293b;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.video-preview {
+    position: relative;
+    height: 200px;
+    background: #000;
+    cursor: pointer;
+}
+
+.video-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.9;
+}
+
+.play-btn {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 55px;
+    height: 55px;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #5d5fef;
+    font-size: 26px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.card-body {
+    padding: 24px;
+}
+
+.price-section {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 5px;
+}
+
+.current-price {
+    font-size: 28px;
+    font-weight: 800;
+    color: #101828;
+}
+
+.discount-badge {
+    background: #d1fadf;
+    color: #027a48;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.old-price {
+    text-decoration: line-through;
+    color: #667085;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.urgent-box {
+    background: #fffaeb;
+    color: #b54708;
+    padding: 10px;
+    border-radius: 6px;
+    font-size: 13px;
+    text-align: center;
+    border: 1px solid #fedf89;
+    margin-bottom: 20px;
+}
+
+.btn-buy-now {
+    width: 100%;
+    background: #5d5fef;
+    color: white;
+    border: none;
+    padding: 14px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-bottom: 12px;
+}
+
+.btn-add-cart {
+    width: 100%;
+    background: white;
+    color: #5d5fef;
+    border: 1px solid #5d5fef;
+    padding: 14px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.includes-list {
+    margin-top: 24px;
+}
+
+.includes-list li {
+    font-size: 14px;
+    color: #475467;
+    margin-bottom: 10px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.guarantee {
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid #eaecf0;
+    text-align: center;
+    font-size: 13px;
+    color: #667085;
+}
+
+.guarantee i {
+    color: #12b76a;
+    font-size: 16px;
+}
+
+/* --- 6. MAIN CONTENT (NỘI DUNG CHÍNH) --- */
+.main-body {
+    padding: 40px 20px;
+}
+
+.content-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 40px;
+    align-items: start;
+}
+
+/* Các hộp nội dung trắng */
+.info-box {
+    background: white;
+    padding: 32px;
+    border-radius: 12px;
+    border: 1px solid #eaecf0;
+    margin-bottom: 30px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.box-title {
+    font-size: 20px;
+    margin-bottom: 24px;
+    color: #101828;
+    font-weight: 700;
+}
+
+/* Box: Bạn sẽ học được gì */
+.learn-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px 24px;
+}
+
+.learn-item {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    font-size: 14px;
+    color: #344054;
+}
+
+.learn-item i {
+    color: #12b76a;
+    font-weight: bold;
+    margin-top: 3px;
+}
+
+/* Box: Mô tả khóa học, Yêu cầu, Đối tượng */
+.description p {
+    margin-bottom: 16px;
+    color: #475467;
+    line-height: 1.6;
+    text-align: justify;
+}
+
+.description strong {
+    color: #1e293b;
+    font-weight: 700;
+}
+
+.description h3 {
+    font-size: 18px;
+    font-weight: 700;
+    margin: 24px 0 16px;
+    color: #1e293b;
+}
+
+/* Danh sách có dấu chấm tròn */
+.description ul {
+    list-style: disc !important;
+    padding-left: 24px;
+    margin-bottom: 20px;
+    color: #475467;
+}
+
+.description li {
+    margin-bottom: 10px;
+    line-height: 1.6;
+}
+
+/* --- 7. ACCORDION (Nội dung khóa học) --- */
+.course-meta-top {
+    font-size: 14px;
+    color: #475467;
+    margin-bottom: 20px;
+    font-weight: 500;
+}
+
+.curriculum-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.course-section {
+    border: 1px solid #eaecf0;
+    border-radius: 8px;
+    background-color: #fff;
+    overflow: hidden;
+}
+
+.section-header {
+    background-color: #f9fafb;
+    padding: 16px 20px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    list-style: none;
+    transition: background-color 0.2s;
+}
+
+.section-header:hover {
+    background-color: #f2f4f7;
+}
+
+.section-header::-webkit-details-marker {
+    display: none;
+}
+
+.sec-title {
+    font-weight: 600;
+    font-size: 15px;
+    color: #101828;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.sec-title i {
+    font-size: 12px;
+    transition: transform 0.3s;
+    color: #667085;
+}
+
+.sec-meta {
+    font-size: 13px;
+    color: #475467;
+}
+
+details[open] .sec-title i {
+    transform: rotate(90deg);
+}
+
+.lesson-list {
+    background-color: #ffffff;
+    border-top: 1px solid #eaecf0;
+    padding: 0;
+    margin: 0;
+}
+
+.lesson-list li {
+    list-style: none;
+    padding: 14px 20px;
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px solid #f2f4f7;
+    font-size: 14px;
+    color: #344054;
+}
+
+.lesson-list li:last-child {
+    border-bottom: none;
+}
+
+.les-name {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.les-name i {
+    color: #98a2b3;
+    font-size: 16px;
+}
+
+.les-time {
+    color: #667085;
+    font-size: 13px;
+}
+
+/* --- 8. SIDEBAR (Bên phải) --- */
+.related-wrapper,
+.share-wrapper {
+    background-color: #ffffff;
+    padding: 24px;
+    border-radius: 12px;
+    border: 1px solid #eaecf0;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    margin-bottom: 30px;
+}
+
+.side-title {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    color: #1e293b;
+}
+
+.related-item {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+    align-items: center;
+}
+
+.related-item img {
+    width: 80px;
+    height: 55px;
+    border-radius: 6px;
+    object-fit: cover;
+}
+
+.rel-info h4 {
+    font-size: 14px;
+    margin: 0 0 4px 0;
+    color: #344054;
+    font-weight: 600;
+}
+
+.rel-meta {
+    font-size: 12px;
+    display: flex;
+    gap: 10px;
+}
+
+.rel-meta .star {
+    color: #f59e0b;
+}
+
+.rel-meta .price {
+    color: #5d5fef;
+    font-weight: 700;
+}
+
+.share-wrapper .btn-share {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+    border: none;
+    border-radius: 6px;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+    font-size: 14px;
+}
+
+.fb {
+    background: #1877f2;
+}
+
+.tw {
+    background: #1da1f2;
+}
+
+.li {
+    background: #0a66c2;
+}
+
+.cp {
+    background: #f2f4f7;
+    color: #344054;
+}
+
+/* --- 9. STYLE CHO PHẦN GIẢNG VIÊN --- */
+.ins-header {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin-bottom: 24px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid #f2f4f7;
+}
+
+.ins-avatar-large {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #eaecf0;
+}
+
+.ins-profile {
+    flex: 1;
+}
+
+.ins-name-large {
+    font-size: 22px;
+    font-weight: 700;
+    color: #101828;
+    margin-bottom: 6px;
+}
+
+.ins-job {
+    color: #475467;
+    font-size: 15px;
+    margin-bottom: 14px;
+}
+
+.ins-stats {
+    display: flex;
+    gap: 20px;
+    font-size: 14px;
+    color: #475467;
+    flex-wrap: wrap;
+}
+
+.ins-stats span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 500;
+}
+
+.ins-stats i {
+    font-size: 15px;
+    color: #667085;
+}
+
+.ins-stats .star-icon {
+    color: #f59e0b;
+}
+
+.ins-bio p {
+    margin-bottom: 12px;
+    color: #475467;
+    line-height: 1.6;
+    text-align: justify;
+}
+
+/* --- 10. STYLE CHO PHẦN ĐÁNH GIÁ --- */
+.rating-dashboard {
+    display: flex;
+    gap: 40px;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.rating-sum {
+    text-align: center;
+}
+
+.big-score {
+    font-size: 64px;
+    font-weight: 800;
+    color: #101828;
+    line-height: 1;
+    margin-bottom: 8px;
+}
+
+.stars .star-icon {
+    color: #f59e0b;
+    font-size: 16px;
+    margin: 0 1px;
+}
+
+.total-count {
+    margin-top: 8px;
+    font-size: 13px;
+    color: #667085;
+}
+
+.rating-bars {
+    flex: 1;
+}
+
+.bar-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 13px;
+    color: #475467;
+    margin-bottom: 8px;
+}
+
+.bar-row:last-child {
+    margin-bottom: 0;
+}
+
+.progress-track {
+    flex: 1;
+    height: 8px;
+    background-color: #f2f4f7;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background-color: #f59e0b;
+    border-radius: 4px;
+}
+
+.percent {
+    width: 35px;
+    text-align: right;
+}
+
+.rating-divider {
+    border: 0;
+    border-top: 1px solid #f2f4f7;
+    margin-bottom: 30px;
+}
+
+.review-item {
+    padding-bottom: 24px;
+    border-bottom: 1px solid #f2f4f7;
+    margin-bottom: 24px;
+}
+
+.reviewer-info {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.reviewer-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.reviewer-details .name {
+    font-weight: 600;
+    font-size: 14px;
+    color: #101828;
+}
+
+.review-meta {
+    font-size: 12px;
+    color: #667085;
+    margin-top: 2px;
+}
+
+.review-meta .stars {
+    margin-right: 8px;
+}
+
+.review-meta .star-icon {
+    font-size: 12px;
+}
+
+.review-content {
+    font-size: 14px;
+    color: #475467;
+    line-height: 1.6;
+    margin-bottom: 16px;
+}
+
+.review-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    color: #667085;
+}
+
+.btn-like {
+    background: white;
+    border: 1px solid #d0d5dd;
+    border-radius: 6px;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #344054;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.btn-like:hover {
+    background: #f9fafb;
+}
+
+.btn-see-more {
+    width: 100%;
+    padding: 12px;
+    background: white;
+    border: 1px solid #5d5fef;
+    border-radius: 8px;
+    color: #5d5fef;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-see-more:hover {
+    background: #f5f8ff;
+}
+
+/* --- 11. STYLE CHO FOOTER (MỚI THÊM) --- */
+.main-footer {
+    background-color: #101828;
+    /* Màu nền tối giống Hero */
+    color: white;
+    padding: 60px 0 40px 0;
+    margin-top: 60px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    /* Cột đầu tiên rộng hơn */
+    gap: 40px;
+}
+
+.brand-col {
+    padding-right: 20px;
+}
+
+.footer-desc {
+    color: #d0d5dd;
+    /* Màu chữ xám sáng */
+    margin-bottom: 24px;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.footer-socials {
+    display: flex;
+    gap: 16px;
+}
+
+.footer-socials a {
+    color: #d0d5dd;
+    font-size: 20px;
+    transition: 0.2s;
+}
+
+.footer-socials a:hover {
+    color: #ffffff;
+}
+
+.footer-col h4 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: white;
+}
+
+.footer-col ul {
+    padding: 0;
+    list-style: none;
+}
+
+.footer-col li {
+    margin-bottom: 12px;
+}
+
+.footer-col a {
+    color: #d0d5dd;
+    font-size: 14px;
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+.footer-col a:hover {
+    color: #5d5fef;
+}
+
+.footer-bottom {
+    margin-top: 60px;
+    padding-top: 30px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    text-align: center;
+    color: #98a2b3;
+    font-size: 14px;
+}
+
+/* --- 12. RESPONSIVE --- */
+@media (max-width: 992px) {
+
+    .hero-grid,
+    .content-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .learn-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .purchase-card {
+        order: -1;
+        margin-bottom: 20px;
+    }
+
+    .hero-wrapper {
+        padding: 30px 0;
+    }
+
+    .ins-header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .ins-stats {
+        justify-content: center;
+    }
+
+    .rating-dashboard {
+        flex-direction: column;
+        gap: 20px;
+        align-items: stretch;
+    }
+
+    .rating-sum {
+        text-align: left;
+        display: flex;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .big-score {
+        margin-bottom: 0;
+        font-size: 48px;
+    }
+
+  
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+}
+</style>
+
+<body>
+
+    <header class="main-header">
+        <div class="container header-flex">
+            <div class="logo-area">
+                <img src="./logo.png" alt="RIKEI Edu" class="logo-img">
+            </div>
+            <nav class="main-nav">
+                <a href="#">Trang chủ</a>
+                <a href="#">Khóa học</a>
+                <a href="#">Giới thiệu</a>
+                <a href="#">Liên hệ</a>
+            </nav>
+            <div class="header-auth">
+                <button class="btn-outline">Đăng nhập</button>
+                <button class="btn-solid">Đăng ký</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="breadcrumb-bar">
+        <div class="container">
+            <nav class="breadcrumb-nav">
+                <a href="#">Trang chủ</a>
+                <i class="bi bi-chevron-right"></i>
+                <a href="#">Khóa học</a>
+                <i class="bi bi-chevron-right"></i>
+                <span class="active">Lập Trình Web</span>
+            </nav>
+        </div>
+    </div>
+
+    <div class="hero-wrapper">
+        <div class="container hero-grid">
+            
+            <div class="hero-content">
+                <div class="badge-wrapper">
+                    <span class="badge-tag">Lập trình</span>
+                </div>
+                <h1>Lập Trình Web Từ Cơ Bản Đến Nâng Cao</h1>
+                <p class="sub-text">Học HTML, CSS, JavaScript và các framework hiện đại để trở thành Web Developer chuyên nghiệp chỉ sau 3 tháng thực chiến.</p>
+                
+                <div class="meta-info">
+                    <span class="rating"><i class="bi bi-star-fill"></i> 4.9 (2,345 đánh giá)</span>
+                    <span class="students"><i class="bi bi-people-fill"></i> 12,567 học viên</span>
+                    <span class="lang"><i class="bi bi-globe"></i> Tiếng Việt</span>
+                </div>
+
+                <div class="instructor">
+                    <img src="./Avatar.jpg" alt="Giảng viên">
+                    <div class="ins-info">
+                        <span class="label">Giảng viên</span>
+                        <span class="name">Nguyễn Văn A</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="purchase-card">
+                <div class="video-preview">
+                    <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&q=80&w=600&h=400" alt="Preview">
+                    <div class="play-btn"><i class="bi bi-play-fill"></i></div>
+                </div>
+                
+                <div class="card-body">
+                    <div class="price-section">
+                        <span class="current-price">1,999,000đ</span>
+                        <span class="discount-badge">Giảm 33%</span>
+                    </div>
+                    <div class="old-price">2,999,000đ</div>
+
+                    <div class="urgent-box">
+                        <i class="bi bi-clock-history"></i> Ưu đãi kết thúc sau <strong>2 ngày</strong>
+                    </div>
+
+                    <button class="btn-buy-now">Đăng ký ngay</button>
+                    <button class="btn-add-cart">Thêm vào giỏ hàng</button>
+
+                    <div class="includes-list">
+                        <h4>Khóa học bao gồm:</h4>
+                        <ul>
+                            <li><i class="bi bi-camera-video"></i> 40 giờ video bài giảng</li>
+                            <li><i class="bi bi-file-earmark-code"></i> 25 bài tập thực hành</li>
+                            <li><i class="bi bi-phone"></i> Truy cập trên mọi thiết bị</li>
+                            <li><i class="bi bi-infinity"></i> Truy cập trọn đời</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="guarantee">
+                        <i class="bi bi-check-circle-fill success-icon"></i> Hoàn tiền 100% trong 30 ngày
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="container main-body">
+        <div class="content-grid">
+            
+            <div class="left-col">
+                
+                <section class="info-box">
+                    <h2 class="box-title">Bạn sẽ học được gì</h2>
+                    <div class="learn-grid">
+                        <div class="learn-item"><i class="bi bi-check-lg"></i> <span>Nắm vững HTML5 và CSS3 xây dựng giao diện</span></div>
+                        <div class="learn-item"><i class="bi bi-check-lg"></i> <span>Lập trình JavaScript từ cơ bản đến nâng cao</span></div>
+                        <div class="learn-item"><i class="bi bi-check-lg"></i> <span>Thành thạo thư viện React.js</span></div>
+                        <div class="learn-item"><i class="bi bi-check-lg"></i> <span>Thiết kế Responsive cho mọi thiết bị</span></div>
+                        <div class="learn-item"><i class="bi bi-check-lg"></i> <span>Làm việc với API và xử lý dữ liệu</span></div>
+                        <div class="learn-item"><i class="bi bi-check-lg"></i> <span>Triển khai website lên hosting thực tế</span></div>
+                        <div class="learn-item"><i class="bi bi-check-lg"></i> <span>Xây dựng 5+ dự án thực tế cho Portfolio</span></div>
+                        <div class="learn-item"><i class="bi bi-check-lg"></i> <span>Tư duy lập trình và giải quyết vấn đề</span></div>
+                    </div>
+                </section>
+
+                <section class="info-box">
+                    <h2 class="box-title">Mô tả khóa học</h2>
+                    <div class="description">
+                        <p>Chào mừng bạn đến với khóa học <strong>Lập Trình Web Từ Cơ Bản Đến Nâng Cao</strong> - khóa học toàn diện nhất về phát triển web tại Rikkei Education!</p>
+                        <h3>Tại sao nên chọn khóa học này?</h3>
+                        <ul>
+                            <li><strong>Học từ cơ bản:</strong> Không cần kiến thức nền tảng, bạn sẽ được hướng dẫn từng bước một.</li>
+                            <li><strong>Thực hành nhiều:</strong> Mỗi bài học đều có bài tập và dự án thực tế.</li>
+                            <li><strong>Giảng viên kinh nghiệm:</strong> Được giảng dạy bởi các chuyên gia có hơn 10 năm kinh nghiệm.</li>
+                            <li><strong>Hỗ trợ tận tình:</strong> Đội ngũ hỗ trợ sẵn sàng giải đáp mọi thắc mắc 24/7.</li>
+                        </ul>
+                        <h3>Sau khóa học, bạn có thể:</h3>
+                        <ul>
+                            <li>Tự tin xây dựng các website hoàn chỉnh từ A-Z.</li>
+                            <li>Ứng tuyển vào các vị trí Junior/Mid-level Web Developer.</li>
+                            <li>Freelance và nhận các dự án web development.</li>
+                            <li>Tiếp tục học các khóa nâng cao về Full-stack Development.</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <section class="info-box">
+                    <h2 class="box-title">Nội dung khóa học</h2>
+                    <div class="course-meta-top">
+                        8 phần • 67 bài học • 40 giờ học
+                    </div>
+
+                    <div class="curriculum-wrapper">
+                        <details class="course-section" open>
+                            <summary class="section-header">
+                                <div class="sec-title"><i class="bi bi-caret-right-fill"></i> Phần 1: Giới thiệu và Cơ bản HTML</div>
+                                <div class="sec-meta">8 bài học • 3 giờ</div>
+                            </summary>
+                            <ul class="lesson-list">
+                                <li><span class="les-name"><i class="bi bi-play-circle-fill"></i> Giới thiệu khóa học và lộ trình</span><span class="les-time">10:30</span></li>
+                                <li><span class="les-name"><i class="bi bi-play-circle-fill"></i> Cài đặt môi trường phát triển</span><span class="les-time">15:45</span></li>
+                                <li><span class="les-name"><i class="bi bi-play-circle-fill"></i> HTML cơ bản: Tags và Elements</span><span class="les-time">25:20</span></li>
+                            </ul>
+                        </details>
+                        <details class="course-section">
+                            <summary class="section-header">
+                                <div class="sec-title"><i class="bi bi-caret-right-fill"></i> Phần 2: CSS Cơ Bản và Nâng Cao</div>
+                                <div class="sec-meta">10 bài học • 5 giờ</div>
+                            </summary>
+                            <ul class="lesson-list">
+                                <li><span class="les-name"><i class="bi bi-play-circle-fill"></i> CSS Selectors</span><span class="les-time">12:00</span></li>
+                                <li><span class="les-name"><i class="bi bi-play-circle-fill"></i> Box Model</span><span class="les-time">15:00</span></li>
+                            </ul>
+                        </details>
+                        <details class="course-section">
+                            <summary class="section-header">
+                                <div class="sec-title"><i class="bi bi-caret-right-fill"></i> Phần 3: Responsive Design</div>
+                                <div class="sec-meta">7 bài học • 4 giờ</div>
+                            </summary>
+                        </details>
+                        <details class="course-section">
+                            <summary class="section-header">
+                                <div class="sec-title"><i class="bi bi-caret-right-fill"></i> Phần 4: JavaScript Cơ Bản</div>
+                                <div class="sec-meta">12 bài học • 6 giờ</div>
+                            </summary>
+                        </details>
+                        <details class="course-section">
+                            <summary class="section-header">
+                                <div class="sec-title"><i class="bi bi-caret-right-fill"></i> Phần 5: JavaScript Nâng Cao</div>
+                                <div class="sec-meta">10 bài học • 5.5 giờ</div>
+                            </summary>
+                        </details>
+                        <details class="course-section">
+                            <summary class="section-header">
+                                <div class="sec-title"><i class="bi bi-caret-right-fill"></i> Phần 6: React.js Fundamentals</div>
+                                <div class="sec-meta">12 bài học • 7 giờ</div>
+                            </summary>
+                        </details>
+                        <details class="course-section">
+                            <summary class="section-header">
+                                <div class="sec-title"><i class="bi bi-caret-right-fill"></i> Phần 7: Làm việc với API</div>
+                                <div class="sec-meta">6 bài học • 4 giờ</div>
+                            </summary>
+                        </details>
+                        <details class="course-section">
+                            <summary class="section-header">
+                                <div class="sec-title"><i class="bi bi-caret-right-fill"></i> Phần 8: Dự Án Cuối Khóa và Triển Khai</div>
+                                <div class="sec-meta">8 bài học • 5.5 giờ</div>
+                            </summary>
+                        </details>
+                    </div>
+                </section>
+
+                <section class="info-box">
+                    <h2 class="box-title">Yêu cầu</h2>
+                    <div class="description">
+                        <ul>
+                            <li>Máy tính có kết nối internet</li>
+                            <li>Không cần kiến thức lập trình trước đó</li>
+                            <li>Tinh thần học hỏi và sẵn sàng thực hành</li>
+                            <li>Cam kết dành ít nhất 5-10 giờ/tuần để học</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <section class="info-box">
+                    <h2 class="box-title">Khóa học dành cho ai</h2>
+                    <div class="description">
+                        <ul>
+                            <li>Người mới bắt đầu muốn học lập trình web</li>
+                            <li>Sinh viên ngành CNTT muốn nâng cao kỹ năng</li>
+                            <li>Người muốn chuyển nghề sang lập trình</li>
+                            <li>Freelancer muốn mở rộng dịch vụ</li>
+                            <li>Designer muốn học code để tự implement design</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <section class="info-box">
+                    <h2 class="box-title">Giảng viên</h2>
+                    <div class="instructor-detail">
+                        <div class="ins-header">
+                            <img src="./Avatar.jpg" alt="Nguyễn Văn A" class="ins-avatar-large">
+                            <div class="ins-profile">
+                                <h3 class="ins-name-large">Nguyễn Văn A</h3>
+                                <p class="ins-job">Senior Full-stack Developer</p>
+                                <div class="ins-stats">
+                                    <span><i class="bi bi-star-fill star-icon"></i> 4.9 Đánh giá</span>
+                                    <span><i class="bi bi-people-fill"></i> 45,678 Học viên</span>
+                                    <span><i class="bi bi-play-circle-fill"></i> 15 Khóa học</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="ins-bio">
+                            <p>Nguyễn Văn A là một Senior Full-stack Developer với hơn 10 năm kinh nghiệm trong ngành phát triển web. Anh đã làm việc cho nhiều công ty công nghệ lớn và tham gia xây dựng các dự án quy mô lớn.</p>
+                            <p>Với niềm đam mê chia sẻ kiến thức, anh đã đào tạo hơn 45,000 học viên trên khắp Việt Nam và nhận được đánh giá cao về phương pháp giảng dạy dễ hiểu, thực tế.</p>
+                            <p><strong>Chuyên môn:</strong> JavaScript, React.js, Node.js, MongoDB, AWS, Docker</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="info-box">
+                    <h2 class="box-title">Đánh giá từ học viên</h2>
+                    
+                    <div class="rating-dashboard">
+                        <div class="rating-sum">
+                            <div class="big-score">4.9</div>
+                            <div class="stars">
+                                <i class="bi bi-star-fill star-icon"></i><i class="bi bi-star-fill star-icon"></i><i class="bi bi-star-fill star-icon"></i><i class="bi bi-star-fill star-icon"></i><i class="bi bi-star-half star-icon"></i>
+                            </div>
+                            <div class="total-count">2,345 đánh giá</div>
+                        </div>
+
+                        <div class="rating-bars">
+                            <div class="bar-row">
+                                <span class="star-label">5 sao</span>
+                                <div class="progress-track"><div class="progress-fill" style="width: 85%"></div></div>
+                                <span class="percent">85%</span>
+                            </div>
+                            <div class="bar-row">
+                                <span class="star-label">4 sao</span>
+                                <div class="progress-track"><div class="progress-fill" style="width: 12%"></div></div>
+                                <span class="percent">12%</span>
+                            </div>
+                            <div class="bar-row">
+                                <span class="star-label">3 sao</span>
+                                <div class="progress-track"><div class="progress-fill" style="width: 2%"></div></div>
+                                <span class="percent">2%</span>
+                            </div>
+                            <div class="bar-row">
+                                <span class="star-label">2 sao</span>
+                                <div class="progress-track"><div class="progress-fill" style="width: 1%"></div></div>
+                                <span class="percent">1%</span>
+                            </div>
+                            <div class="bar-row">
+                                <span class="star-label">1 sao</span>
+                                <div class="progress-track"><div class="progress-fill" style="width: 0%"></div></div>
+                                <span class="percent">0%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <hr class="rating-divider">
+
+                    <div class="review-list">
+                        <div class="review-item">
+                            <div class="reviewer-info">
+                                <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=50&h=50" class="reviewer-avatar" alt="User">
+                                <div class="reviewer-details">
+                                    <div class="name">Trần Thị B</div>
+                                    <div class="review-meta">
+                                        <span class="stars"><i class="bi bi-star-fill star-icon"></i><i class="bi bi-star-fill star-icon"></i><i class="bi bi-star-fill star-icon"></i><i class="bi bi-star-fill star-icon"></i><i class="bi bi-star-fill star-icon"></i></span>
+                                        <span class="time">2 tuần trước</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="review-content">Khóa học rất chi tiết và dễ hiểu. Giảng viên giải thích rất rõ ràng, từng bước một. Mình đã hoàn thành khóa học và tự tin làm được nhiều dự án web.</div>
+                            <div class="review-actions">
+                                <span>Hữu ích?</span>
+                                <button class="btn-like"><i class="bi bi-hand-thumbs-up"></i> Có (234)</button>
+                            </div>
+                        </div>
+                        <div class="review-item">
+                            <div class="reviewer-info">
+                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=50&h=50" class="reviewer-avatar" alt="User">
+                                <div class="reviewer-details">
+                                    <div class="name">Lê Văn C</div>
+                                    <div class="review-meta">
+                                        <span class="stars"><i class="bi bi-star-fill star-icon"></i><i class="bi bi-star-fill star-icon"></i><i class="bi bi-star-fill star-icon"></i><i class="bi bi-star-fill star-icon"></i><i class="bi bi-star-fill star-icon"></i></span>
+                                        <span class="time">1 tháng trước</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="review-content">Mình là người chuyển nghề sang IT, khóa học này giúp mình rất nhiều. Nội dung cập nhật, bài tập thực tế. Sau 3 tháng học, mình đã apply được vị trí Junior Developer.</div>
+                            <div class="review-actions">
+                                <span>Hữu ích?</span>
+                                <button class="btn-like"><i class="bi bi-hand-thumbs-up"></i> Có (189)</button>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="btn-see-more">Xem thêm đánh giá</button>
+                </section>
+
+            </div> <aside class="right-col">
+                <div class="related-wrapper">
+                    <h3 class="side-title">Khóa học liên quan</h3>
+                    <div class="related-item">
+                        <img src="https://images.unsplash.com/photo-1586717791821-3f44a5638d48?auto=format&fit=crop&q=80&w=200&h=150" alt="UIUX">
+                        <div class="rel-info">
+                            <h4>UI/UX Design Chuyên Nghiệp</h4>
+                            <div class="rel-meta">
+                                <span class="star"><i class="bi bi-star-fill"></i> 4.8</span>
+                                <span class="price">1,699,000đ</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="related-item">
+                        <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&q=80&w=200&h=150" alt="Mobile">
+                        <div class="rel-info">
+                            <h4>Phát Triển Ứng Dụng Di Động</h4>
+                            <div class="rel-meta">
+                                <span class="star"><i class="bi bi-star-fill"></i> 4.7</span>
+                                <span class="price">2,299,000đ</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="related-item">
+                        <img src="https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?auto=format&fit=crop&q=80&w=200&h=150" alt="AI">
+                        <div class="rel-info">
+                            <h4>Machine Learning Cơ Bản</h4>
+                            <div class="rel-meta">
+                                <span class="star"><i class="bi bi-star-fill"></i> 4.9</span>
+                                <span class="price">2,799,000đ</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="share-wrapper">
+                    <h3 class="side-title">Chia sẻ khóa học</h3>
+                    <button class="btn-share fb"><i class="bi bi-facebook"></i> Facebook</button>
+                    <button class="btn-share tw"><i class="bi bi-twitter-x"></i> Twitter</button>
+                    <button class="btn-share li"><i class="bi bi-linkedin"></i> LinkedIn</button>
+                    <button class="btn-share cp"><i class="bi bi-link-45deg"></i> Sao chép link</button>
+                </div>
+            </aside>
+
+        </div>
+    </div>
+
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col brand-col">
+                    <p class="footer-desc">Nền tảng học trực tuyến hàng đầu Việt Nam, mang đến kiến thức chất lượng cho mọi người.</p>
+                    <div class="footer-socials">
+                        <a href="#"><i class="bi bi-facebook"></i></a>
+                        <a href="#"><i class="bi bi-twitter-x"></i></a>
+                        <a href="#"><i class="bi bi-linkedin"></i></a>
+                        <a href="#"><i class="bi bi-instagram"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Khóa học</h4>
+                    <ul>
+                        <li><a href="#">Lập trình</a></li>
+                        <li><a href="#">Thiết kế</a></li>
+                        <li><a href="#">Marketing</a></li>
+                        <li><a href="#">Kinh doanh</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Về chúng tôi</h4>
+                    <ul>
+                        <li><a href="#">Giới thiệu</a></li>
+                        <li><a href="#">Giảng viên</a></li>
+                        <li><a href="#">Tin tức</a></li>
+                        <li><a href="#">Tuyển dụng</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Hỗ trợ</h4>
+                    <ul>
+                        <li><a href="#">Trung tâm trợ giúp</a></li>
+                        <li><a href="#">Điều khoản</a></li>
+                        <li><a href="#">Chính sách</a></li>
+                        <li><a href="#">Liên hệ</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>© 2026 Rikkei Education. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
